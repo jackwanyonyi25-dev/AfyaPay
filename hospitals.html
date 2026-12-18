@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Hospital - AfyaPay</title>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Select Hospital</h2>
+        <p>Choose hospital you are in now</p>
+        <select id="hospital">
+            <option value="">Select Hospital</option>
+            <option>BUNGOMA COUNTY REFERRAL HOSPITAL</option>
+            <option>LIFE CARE HOSPITAL BUNGOMA</option>
+            <option>KORRY FAMILY</option>
+            <option>FRIENDS LUGULU HOSPITAL</option>
+            <option>WEBUYE SUB COUNTY HOSPITAL</option>
+            <option>KIMILILI SUB COUNTY HOSPITAL</option>
+            <option>SIRISIA SUB COUNTY HOSPITAL</option>
+            <option>BUMULA SUB COUNTY HOSPITAL</option>
+            <option>BUNGOMA WEST HOSPITAL</option>
+            <option>CHEBUKAKA SUB COUNTY HOSPITAL</option>
+        </select>
+        <br><br>
+        <button class="pay" onclick="goPay()">Pay Now</button><br><br>
+        <a href="dashboard.html">Back To Dashboard</a>
+    </div>
+    <script>
+        function goPay() {
+            let hospital = document.getElementById("hospital").value;
+
+            if (hospital == "") {
+                alert("please select hospital");
+            } else {
+                localStorage.setItem("hospital", hospital);
+                window.location.href = "payment.html";
+            }
+        }
+    </script>
+</body>
+
+</html>

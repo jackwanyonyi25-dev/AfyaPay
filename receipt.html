@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfyaPay - Receipt</title>
+</head>
+
+<body>
+    <div class="box">
+        <h1>AfyaPay Receipt</h1>
+        <div class="card">
+            <p><b>Receipt No: <b id="receiptNo"></b></p>
+            <p><b>Patient: <b id="patient"></b></p>
+            <p><b>Hospital: <b id="hospital"></b></p>
+            <p><b>Date: <b id="date"></b></p>
+            <p><b>Amount paid: <b id="amount"></b></p>
+            <p><b>M-pesa Number: <b id="mpesa"></b></p>
+            <p><b>Status: </b><span style="color:green"><b>PAID</b></span></p>
+            <hr>
+            <p>Thank you for using AfyaPay.</p>
+            <button class="pay" onclick=" location.href='hospitals.html'">Make Another Payment</button><br><br>
+            <button class="pay" onclick="location.href='dashboard.html'">Go to Dashboard</a>
+        </div>
+        <script>
+            let receipt = localStorage.getItem("payReceipt") || "_";
+            let name = localStorage.getItem("payName") || "_";
+            let hospital = localStorage.getItem("payHospital") || "_";
+
+            let method = localStorage.getItem("payMethod") || "_";
+            let phone = localStorage.getItem("payPhone") || "_";
+
+            let amount = localStorage.getItem("payAmount") || "_";
+
+            let date = localStorage.getItem("payDate") || "_";
+
+
+
+            document.getElementById("receiptNo").innerText = receipt;
+            document.getElementById("patient").innerText = name;
+            document.getElementById("hospital").innerText = hospital;
+            document.getElementById("date").innerText = date;
+            document.getElementById("mpesa").innerText = phone;
+            document.getElementById("amount").innerText = "Ksh  " + amount;
+        </script>
+        <button class="back-btn" onclick="window.location.href='dashboard.html'">Back</button>
+</body>
+
+</html>

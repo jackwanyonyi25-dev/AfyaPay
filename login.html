@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css" <title>Afya - login</title>
+
+</head>
+
+<body>
+    <h1>Afya pay</h1>
+    <p>Login to continue</p>
+    <label>Name:</label><br>
+    <input type="text" name="name" placeholder="Enter your name"><br><br>
+    <label>Password:</label><br>
+    <input type="password" name="password" placeholder="Enter your password"><br><br>
+    <button class="pay" onclick="login()">Login</button>
+    <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+    <p><a href="#">Forgot password?</a></p>
+    <script>
+        function login() {
+            const name = document.querySelector('input[name="name"]').value;
+            const password = document.querySelector('input[name="password"]').value;
+
+            // Perform login logic here (e.g., send data to server for authentication)
+            console.log(`Logging in with Name: ${name}, Password: ${password}`);
+            window.location.href = "hospitals.html";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+{
+    "name": "Afyapay",
+    "short_name": "Ayfyapay",
+    "start_url": "index.html",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#0a7a42",
+    "icons": [
+        {
+            "src": "icon.png",
+            "sizes": "512*512",
+            "type": "image/png"
+        }
+    ]
+}

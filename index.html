@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="manifest" href="manifest.jSON">
+    <meta name="theme-color" content="#0a7a42">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width" , initial-scale="1.0">
+    <title>AfyaPay</title>
+</head>
+
+<body>
+    <div class="box">
+        <h1>AFYAPAY</h1>
+        <p class="sub">Pay Hospital Pills Easily</p>
+        <label>Phone Number</label><br><br>
+        <input type="tel" id="phone" placeholder><br><br>
+        <label>Name</label><br><br>
+        <input type="text" id="name" placeholder><br><br>
+        <label>password</label><br><br>
+        <input type="password" id="pass" placeholder><br><br>
+        <a href="#">Forgot password</a></p>
+        <button class="pay" onclick="login()">LOGIN</button><br><br>
+        <div class="link">don't have an account<a href="signup.html"><br>SIGN UP</a></div><br><br>
+
+    </div>
+    <script>
+        function login() {
+            let name = document.getElementById('name').value;
+            if (phone == "") {
+                alert("please enter your name");
+            }
+            else {
+                alert("welcome to AfyaPay. " + phone);
+                localStorage.setItem("userName", name);
+                window.location.href = "hospitals.html";
+            }
+
+        }
+    </script>
+</body>
+
+</html>

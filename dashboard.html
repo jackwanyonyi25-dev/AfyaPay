@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>Afya - Dashboard</title>
+</head>
+
+<body>
+    <div class="box">
+        <h2>Afya -Dashboard</h2>
+        <h2>Welcome <span id="name"></span> </h2>
+
+        <button class="pay" onclick="location.href='hospitals.html'">Pay Hospital Bills</button>
+        <button class="pay" onclick="location.href='receipt.html'">&nbsp;Last Receipt</button>
+        <button class="pay" onclick="location.href='payment.html'">&nbsp; my payments</button>
+
+        <button class="pay" type="logout" onclick="location.href='login.html'">Logout</button>
+    </div>
+    <script>
+        let name = localStorage.getItem("userName");
+        let amount = localStorage.getItem("amount");
+        let hospital = localStorage.getItem("hospital");
+        if (name) {
+            document.getElementById("welcome").innerText = "welcome" + name;
+
+        }
+
+        if (amount) {
+            document.getElementById("total").innerText = "ksh" + amount;
+
+        }
+        if (hospital && amount) {
+            document.getElementById("last").innerText = "last:" + hospital;
+
+        }
+    </script>
+</body>
+
+</html>

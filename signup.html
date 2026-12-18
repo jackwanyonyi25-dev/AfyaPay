@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Register - AfyaPay</title>
+</head>
+
+<body>
+    <dev class="box">
+        <h1>AFYAPAY</h1>
+        <p>Book. Pay. Doctor.</p>
+        <label>Full Name</label><br><br>
+        <input type="text" id="signupName" placeholder=""><br><br>
+        <label>Phone Number</label><br><br>
+        <input type="text" id="signupPhone" placeholder=""><br><br>
+        <label>Password</label><br><br>
+        <input type="text" id="signupPass" placeholder=""><br><br>
+        <label>Conform Password</label><br><br>
+        <input type="text" id="signupPass2" placeholder=""><br><br>
+        <button class="pay" type="button" onclick="signup()">CREATE ACCOUNT</button><br><br>
+        <p>Aready have an Account<br><br><a href="index.html">LOGIN</a></p><br>
+        <p id="msg" style="color:red; text-align: center;"></p>
+    </dev>
+    <script>
+        function signup() {
+            let name = document.getElementById("signupName").value;
+            let phone = document.getElementById("signupPhone").value;
+            let pass = document.getElementById("signupPass").value;
+            let pass2 = document.getElementById("signupPass2").value;
+
+            if (name == "" || phone == "" || pass == "") {
+                document.getElementById("msg").innerText = "please fill all fields";
+                return;
+            }
+            if (pass !== pass2) {
+                document.getElementById("msg").innerText = "password do not match";
+                return;
+            }
+            localStorage.setItem("patient", name);
+            localStorage.setItem("phone", phone);
+            localStorage.setItem("password", pass);
+            alert("Account created successful! welcome " + name);
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>

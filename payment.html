@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<title>AyfaPay - with M-pesa</title>
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</html>
+
+<body>
+    <h2>AfyaPay payment</h2>
+    <div class="box">
+        <label>Full Name</label><br><br>
+        <input type="text" id="name" placeholder=""><br><br>
+
+        <label>Method of payment</label><br><br>
+        <select id="method"><br><br>
+            <option value="">Select Method</option>
+            <option value="M-pesa">M-pesa</option>
+            <option value="Airtel Money">Airtel Money</option>
+            <option value="Card">Card</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+        </select><br><br>
+        <label>M-pesa Number</label><br><br>
+        <input type="text" id="phone" placeholder=""><br><br>
+        <label>Amount to pay</label><br><br>
+        <input type="number" id="amount" placeholder=""><br><br>
+        <button class="pay" type="button" onclick="pay()">Pay Now</button>
+    </div>
+    <script>
+        function pay() {
+            let name = document.getElementById("name").value;
+            let hospital = localStorage.getItem("hospital");
+            let method = document.getElementById("method").value;
+            let phone = document.getElementById("phone").value;
+            let amount = document.getElementById("amount").value;
+
+            if (!name) {
+                alert("please enter your name");
+                return;
+            }
+            if (!method) {
+                alert("please select method of payment");
+                return;
+            }
+            if (!hospital) {
+                alert("please select the hospital");
+                return;
+            }
+            if (!phone) {
+                alert("please select phone number");
+                return;
+            }
+            if (!amount || amount <= 0) {
+                alert("please enter amount to pay");
+                return;
+            }
+            localStorage.setItem("payName", name);
+            localStorage.setItem("payMethod", method);
+            localStorage.setItem("payPhone", phone);
+            localStorage.setItem("payAmount", amount);
+            let date = new Date().toLocaleString();
+            localStorage.setItem("payDate", date);
+            localStorage.setItem("payReceipt", "AP-" + Math.floor(100000 + Math.random() * 900000));
+            localStorage.setItem("payHospital", hospital);
+            window.location.href = "receipt.html";
+        }
+    </script>
+    <button class="back-btn" onclick="window.location.href='hospitals.html'">Back</button>
+</body>
+
+</html>
